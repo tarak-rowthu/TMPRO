@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager Pro</title>
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated gradient blobs -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <div class="dashboard glass">
+    <header class="header glass">
+      <h1 class="title gradient-text" aria-label="Task Manager Pro">Task Manager Pro</h1>
+      <p class="subtitle">Organize your tasks efficiently</p>
+      <span class="current-date" id="currentDate" aria-live="polite"></span>
+    </header>
+
+    <section class="stats-section glass" aria-label="Task statistics">
+      <div class="stat-card glass" id="stat-total-card">
+        <div class="icon">📊</div>
+        <h3>Total</h3>
+        <p class="count" id="stat-total">0</p>
+      </div>
+      <div class="stat-card glass" id="stat-active-card">
+        <div class="icon">⚡</div>
+        <h3>Active</h3>
+        <p class="count" id="stat-active">0</p>
+      </div>
+      <div class="stat-card glass" id="stat-completed-card">
+        <div class="icon">✅</div>
+        <h3>Completed</h3>
+        <p class="count" id="stat-completed">0</p>
+      </div>
+    </section>
+
+    <section class="task-input glass" aria-label="Add new task">
+      <input type="text" id="new-task-input" placeholder="Enter a new task..." aria-label="New task" />
+      <button id="add-task-btn" class="btn">Add Task</button>
+    </section>
+
+    <section class="filter-section glass" aria-label="Task filters">
+      <button class="btn filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="btn filter-btn" data-filter="active" aria-pressed="false">Active</button>
+      <button class="btn filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+    </section>
+
+    <section class="task-list-section glass" aria-label="Task list">
+      <ul id="task-list" class="task-list" role="list"></ul>
+      <div id="empty-state" class="empty-state glass hidden" aria-live="polite">
+        <div class="empty-icon">📝</div>
+        <p>No tasks yet</p>
+        <p>Create your first task to get started</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" aria-live="assertive" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
